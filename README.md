@@ -155,6 +155,35 @@ Run this as **root**:
 curl -o install.sh -L https://raw.githubusercontent.com/NR-Vortex/nr-one-bot/main/install.sh && bash install.sh
 ```
 
+### Quick install from GitHub
+
+The same installer can be downloaded and executed in one command:
+
+```bash
+sudo -i
+curl -fsSL https://raw.githubusercontent.com/NR-Vortex/nr-one-bot/main/install.sh -o /root/install.sh
+chmod +x /root/install.sh
+/root/install.sh install --channel auto
+```
+
+After installation, the server command is `nronebot`:
+
+```bash
+nronebot install
+nronebot update
+nronebot remove
+nronebot backup
+nronebot import
+nronebot update-php
+nronebot renew
+```
+
+For a non-interactive installation:
+
+```bash
+nronebot install --token 'BOT_TOKEN' --admin 'ADMIN_ID' --domain 'bot.example.com' --channel auto
+```
+
 After the first install, open the same menu any time with `nronebot`:
 
 ```
