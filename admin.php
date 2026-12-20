@@ -7182,21 +7182,46 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
     sendmessage($from_id, $textbotlang['Admin']['category']['askAddName'], $backadmin, 'HTML');
     step("getremarkcategory", $from_id);
 } elseif ($user['step'] == "getremarkcategory") {
+    $text = trim((string) $text);
+    if ($text === '') {
+        sendmessage($from_id, $textbotlang['common']['invalidInput'], $backadmin, 'HTML');
+        return;
+    }
+    $exists = $pdo->prepare("SELECT COUNT(*) FROM category WHERE remark = ?");
+    $exists->execute([$text]);
+    if ((int) $exists->fetchColumn() > 0) {
+        sendmessage($from_id, $textbotlang['Admin']['category']['exists'] ?? '❌ این دسته‌بندی قبلاً ثبت شده است.', $backadmin, 'HTML');
+        return;
+    }
+    $stmt = $pdo->prepare("INSERT INTO category (remark) VALUES (?)");
+    $stmt->execute([$text]);
+    $newId = (int) $pdo->lastInsertId();
+    if ($newId <= 0) {
+        sendmessage($from_id, '❌ ثبت دسته‌بندی انجام نشد.', $backadmin, 'HTML');
+        return;
+    }
+    $pdo->prepare("UPDATE category SET display_order = id WHERE id = ?")->execute([$newId]);
     sendmessage($from_id, $textbotlang['Admin']['category']['added'], $shopkeyboard, 'HTML');
     step("home", $from_id);
-    $stmt = $pdo->prepare("INSERT INTO category (remark) VALUES (?)");
-    $stmt->bindParam(1, $text);
-    $stmt->execute();
-    $pdo->prepare("UPDATE category SET display_order = id WHERE id = ?")->execute([$pdo->lastInsertId()]);
 } elseif ($text == $textbotlang['keyboard']['deleteCategory']) {
     sendmessage($from_id, $textbotlang['Admin']['category']['selectDelete'], KeyboardCategoryadmin(), 'HTML');
     step("removecategory", $from_id);
 } elseif ($user['step'] == "removecategory") {
+    $text = trim((string) $text);
+    $used = $pdo->prepare("SELECT COUNT(*) FROM product WHERE category = ?");
+    $used->execute([$text]);
+    if ((int) $used->fetchColumn() > 0) {
+        sendmessage($from_id, '❌ این دسته‌بندی به محصولات متصل است و حذف نشد. ابتدا محصولات را جابه‌جا یا حذف کنید.', KeyboardCategoryadmin(), 'HTML');
+        return;
+    }
+    $stmt = $pdo->prepare("DELETE FROM category WHERE remark = :remark");
+    $stmt->execute([':remark' => $text]);
+    if ($stmt->rowCount() === 0) {
+        sendmessage($from_id, '❌ دسته‌بندی پیدا نشد؛ حذف انجام نشد.', KeyboardCategoryadmin(), 'HTML');
+        return;
+    }
     sendmessage($from_id, $textbotlang['Admin']['category']['deleted'], $shopkeyboard, 'HTML');
     step("home", $from_id);
-    $stmt = $pdo->prepare("DELETE FROM category WHERE remark = :remark ");
-    $stmt->bindParam(':remark', $text);
-    $stmt->execute();
 } elseif ($text == $textbotlang['keyboard']['hidePanel'] && $adminrulecheck['rule'] == "administrator") {
     if ($user['Processing_value_one'] != "/all") {
         sendmessage($from_id, $textbotlang['Admin']['managepanel']['hidePanelAllOnly'], null, 'HTML');
