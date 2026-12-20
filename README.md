@@ -18,16 +18,16 @@
 
 <p>
   <a href="https://github.com/NR-Vortex/stargazers">
-    <img src="https://img.shields.io/github/stars/mahdiMGF2/nronebot?style=flat-square&color=f5c518" alt="Stars"/>
+    <img src="https://img.shields.io/github/stars/NR-Vortex/nr-one-bot?style=flat-square&color=f5c518" alt="Stars"/>
   </a>
   <a href="https://github.com/NR-Vortex/network/members">
-    <img src="https://img.shields.io/github/forks/mahdiMGF2/nronebot?style=flat-square" alt="Forks"/>
+    <img src="https://img.shields.io/github/forks/NR-Vortex/nr-one-bot?style=flat-square" alt="Forks"/>
   </a>
   <a href="https://github.com/NR-Vortex/issues">
-    <img src="https://img.shields.io/github/issues/mahdiMGF2/nronebot?style=flat-square" alt="Issues"/>
+    <img src="https://img.shields.io/github/issues/NR-Vortex/nr-one-bot?style=flat-square" alt="Issues"/>
   </a>
   <a href="https://github.com/NR-Vortex/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/mahdiMGF2/nronebot?style=flat-square" alt="License"/>
+    <img src="https://img.shields.io/github/license/NR-Vortex/nr-one-bot?style=flat-square" alt="License"/>
   </a>
   <img src="https://img.shields.io/badge/PHP-8.4.27%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.4.27+"/>
 </p>
@@ -63,7 +63,7 @@ It connects to your panels, creates configs automatically, accepts many payment 
 
 ## 📖 Documentation
 
-The full manual is at **[nronebot.com/docs](https://t.me/Nr_onev)**: 61 pages in **Persian (فارسی)**. Every menu is documented with the steps the bot asks for, what each field accepts, and the errors you can get.
+The full manual and support are available through **[NR TEAM on Telegram](https://t.me/Nr_onev)**.
 
 | Section | What it covers |
 |---------|----------------|
@@ -152,7 +152,7 @@ The full manual is at **[nronebot.com/docs](https://t.me/Nr_onev)**: 61 pages in
 Run this as **root**:
 
 ```bash
-curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/nronebot/main/install.sh && bash install.sh
+curl -o install.sh -L https://raw.githubusercontent.com/NR-Vortex/nr-one-bot/main/install.sh && bash install.sh
 ```
 
 After the first install, open the same menu any time with `nronebot`:
