@@ -2438,7 +2438,7 @@ f,n.n2',
 
 <blockquote>🔹 | در صورت مشاهدهٔ فروش یا دریافت وجه، لطفاً وجه خود را پیگیری کرده و بازپس‌گیری نمایید.</blockquote>
 
-<blockquote>🐞 | برای گزارش مشکل، در <a href="https://t.me/Nr_onev?direct">دایرکت کانال میرزا</a> پیام بدهید.</blockquote>',
+<blockquote>🐞 | برای گزارش مشکل، در <a href="https://t.me/nreea1">پشتیبانی NR TEAM</a> پیام بدهید.</blockquote>',
                         'gatewayRow' => '
 📌 نام درگاه : <code>%s</code>
  - تعداد پرداخت موفق : <code>%s</code>

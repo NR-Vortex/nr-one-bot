@@ -3,7 +3,7 @@
 $version = file_get_contents('version');
 $textadmin = ["panel", "/panel", $textbotlang['Admin']['panelAdmin']];
 $text_panel_admin_login_template = sprintf($textbotlang['Admin']['report']['aboutBot'], $version);
-$aboutBotKeyboard = json_encode(['inline_keyboard' => [[['text' => '📢 کانال پشتیبانی', 'url' => 'https://t.me/Nr_onev'], ['text' => '👥 گروه', 'url' => 'https://t.me/NRONESEC']], [['text' => '💬 پشتیبانی تیکتی', 'url' => 'https://t.me/nreea1']], [['text' => $textbotlang['Admin']['report']['btnDonate'], 'url' => 'https://nowpayments.io/donation/mahdi']], [['text' => '⭐ NR TEAM', 'url' => 'https://github.com/NR-Vortex']]]]);
+$aboutBotKeyboard = json_encode(['inline_keyboard' => [[['text' => '📢 کانال پشتیبانی', 'url' => 'https://t.me/Nr_onev'], ['text' => '👥 گروه', 'url' => 'https://t.me/NRONESEC']], [['text' => '💬 پشتیبانی تیکتی', 'url' => 'https://t.me/nreea1']], [['text' => $textbotlang['Admin']['report']['btnDonate'], 'url' => 'https://t.me/nreea1']], [['text' => '⭐ NR TEAM', 'url' => 'https://github.com/NR-Vortex']]]]);
 
 if (!in_array($from_id, $admin_ids))
     return;
