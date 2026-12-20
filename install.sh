@@ -434,9 +434,9 @@ state_clear() { rm -f "$STATE_FILE" 2>/dev/null; }
 apt_recover() {
     local i=0
     # 1) If a real apt/dpkg is running (e.g. unattended-upgrades), wait for it
-    if pgrep -x 'apt|apt-get|dpkg|unattended-upgr' >/dev/null 2>&1; then
+    if pgrep -x -f '^(apt|apt-get|dpkg|unattended-upgr)( |$)' >/dev/null 2>&1; then
         echo "Another apt/dpkg process is running; waiting up to 3 minutes for it to finish..."
-        while pgrep -x 'apt|apt-get|dpkg|unattended-upgr' >/dev/null 2>&1; do
+        while pgrep -x -f '^(apt|apt-get|dpkg|unattended-upgr)( |$)' >/dev/null 2>&1; do
             sleep 3; i=$((i + 1)); [ "$i" -ge 60 ] && break
         done
     fi
@@ -445,7 +445,7 @@ apt_recover() {
         unattended-upgrades.service >/dev/null 2>&1
     systemctl stop apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1
     # 3) No live holder now -> remove stale locks left by the crashed run
-    if ! pgrep -x 'apt|apt-get|dpkg|unattended-upgr' >/dev/null 2>&1; then
+    if ! pgrep -x -f '^(apt|apt-get|dpkg|unattended-upgr)( |$)' >/dev/null 2>&1; then
         rm -f /var/lib/apt/lists/lock /var/cache/apt/archives/lock \
               /var/lib/dpkg/lock /var/lib/dpkg/lock-frontend 2>/dev/null
     fi
