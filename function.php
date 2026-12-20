@@ -804,10 +804,18 @@ function channel(array $id_channel)
             'chat_id' => $channel,
             'user_id' => $from_id
         ]);
-        if ($response['ok']) {
-            if (!in_array($response['result']['status'], ['member', 'creator', 'administrator'])) {
-                $channel_link[] = $channel;
-            }
+        // A failed getChatMember call must not silently bypass mandatory join.
+        // It usually means the bot is not an administrator or the channel ID is invalid.
+        if (!is_array($response) || empty($response['ok'])) {
+            $channel_link[] = $channel;
+            continue;
+        }
+        $member = $response['result'] ?? [];
+        $status = $member['status'] ?? '';
+        $isMember = in_array($status, ['member', 'creator', 'administrator'], true)
+            || ($status === 'restricted' && !empty($member['is_member']));
+        if (!$isMember) {
+            $channel_link[] = $channel;
         }
     }
     if (count($channel_link) == 0) {
