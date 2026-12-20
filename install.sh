@@ -309,7 +309,7 @@ _link_nronebot() {
 function self_update_script() {
     local MASTER_PATH="/root/install.sh"
     local BIN_LINK="/usr/local/bin/nronebot"
-    local URL="https://raw.githubusercontent.com/NR-Vortex/nr-one-bot/main/install.sh"
+    local URL="https://raw.githubusercontent.com/NR-Vortex/nr-one-bot/main/install.sh?v=13b67cc"
     local TEMP_FILE="/tmp/nronebot_update.sh"
 
     # Make sure DNS works before reaching GitHub
