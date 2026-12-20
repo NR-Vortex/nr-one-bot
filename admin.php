@@ -1196,7 +1196,7 @@ elseif ($datain == "systemsms") {
         return;
     }
     $panel = select("marzban_panel", "*", "name_panel", $text, "select");
-    if ($panel['type'] == "Manualsale") {
+    if (is_array($panel) && ($panel['type'] ?? '') == "Manualsale") {
         savedata("save", "Service_time", "0");
         savedata("save", "Volume_constraint", "0");
         sendmessage($from_id, $textbotlang['Admin']['Product']['getPrice'], $backadmin, 'HTML');
@@ -1248,7 +1248,7 @@ elseif ($datain == "systemsms") {
     savedata("save", "price_product", $text);
     $userdata = json_decode($user['Processing_value'], true);
     $panel = select("marzban_panel", "*", "name_panel", $userdata['Location'], "select");
-    if ($panel['type'] == "marzban" || $panel['type'] == "marzneshin") {
+    if (is_array($panel) && in_array(($panel['type'] ?? ''), ["marzban", "marzneshin"], true)) {
         sendmessage($from_id, $textbotlang['Admin']['Product']['getTimeReset'], $keyboardtimereset, 'HTML');
         step('getnote', $from_id);
         return;
