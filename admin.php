@@ -7,6 +7,15 @@ $aboutBotKeyboard = json_encode(['inline_keyboard' => [[['text' => '📢 کان�
 
 if (!in_array($from_id, $admin_ids))
     return;
+
+// Telegram may encode custom emoji as <tg-emoji> markup in text messages.
+// Categories are identifiers, so store/compare their visible text only.
+function nronebot_category_name($value): string
+{
+    $value = preg_replace('/<tg-emoji\b[^>]*>(.*?)<\/tg-emoji>/isu', '$1', (string) $value);
+    return trim(strip_tags((string) $value));
+}
+
 $domainhostsEscaped = htmlspecialchars($domainhosts, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 $miniAppInstructionText = sprintf($textbotlang['Admin']['webpanel']['miniAppHelp'], $domainhostsEscaped);
@@ -1197,6 +1206,7 @@ elseif ($datain == "systemsms") {
     sendmessage($from_id, $textbotlang['Admin']['Product']['getLimit'], $backadmin, 'HTML');
     step('get_time', $from_id);
 } elseif ($user['step'] == "getcategory") {
+    $text = nronebot_category_name($text);
     $category = select("category", "*", "remark", $text, "count");
     if ($category == 0) {
         sendmessage($from_id, $textbotlang['Admin']['category']['notFoundAddFirst'], KeyboardCategoryadmin(), 'HTML');
@@ -7182,7 +7192,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
     sendmessage($from_id, $textbotlang['Admin']['category']['askAddName'], $backadmin, 'HTML');
     step("getremarkcategory", $from_id);
 } elseif ($user['step'] == "getremarkcategory") {
-    $text = trim((string) $text);
+    $text = nronebot_category_name($text);
     if ($text === '') {
         sendmessage($from_id, $textbotlang['common']['invalidInput'], $backadmin, 'HTML');
         return;
@@ -7207,7 +7217,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
     sendmessage($from_id, $textbotlang['Admin']['category']['selectDelete'], KeyboardCategoryadmin(), 'HTML');
     step("removecategory", $from_id);
 } elseif ($user['step'] == "removecategory") {
-    $text = trim((string) $text);
+    $text = nronebot_category_name($text);
     $used = $pdo->prepare("SELECT COUNT(*) FROM product WHERE category = ?");
     $used->execute([$text]);
     if ((int) $used->fetchColumn() > 0) {
@@ -7283,10 +7293,12 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
     sendmessage($from_id, $textbotlang['Admin']['category']['selectEdit'], KeyboardCategoryadmin(), 'HTML');
     step("editcategory_name", $from_id);
 } elseif ($user['step'] == "editcategory_name") {
+    $text = nronebot_category_name($text);
     savedata("clear", "category", $text);
     sendmessage($from_id, $textbotlang['Admin']['category']['askNewName'], $backadmin, 'HTML');
     step("get_name_new_category", $from_id);
 } elseif ($user['step'] == "get_name_new_category") {
+    $text = nronebot_category_name($text);
     $userdata = json_decode($user['Processing_value'], true);
     sendmessage($from_id, $textbotlang['Admin']['category']['renamed'], $keyboard_Category_manage, 'HTML');
     step("home", $from_id);
