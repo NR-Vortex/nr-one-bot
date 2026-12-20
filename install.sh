@@ -553,7 +553,14 @@ export -f setup_php_repo
 
 export PHP_TARGET_VER="8.5"
 export PHP_MIN_VERSION="8.5.4"
-[ "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null)" = "8.4" ] && export PHP_TARGET_VER="8.4" PHP_MIN_VERSION="8.4.27"
+detect_os >/dev/null 2>&1 || true
+# Ubuntu 20.04 is EOL in the standard archive and does not reliably provide
+# PHP 8.5. Use the supported PHP 8.4 branch from the PHP repository there.
+if [ "$OS_ID" = "ubuntu" ] && [ "$OS_VERSION_ID" = "20.04" ]; then
+    export PHP_TARGET_VER="8.4" PHP_MIN_VERSION="8.4.27"
+elif [ "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null)" = "8.4" ]; then
+    export PHP_TARGET_VER="8.4" PHP_MIN_VERSION="8.4.27"
+fi
 
 # 0 when apt has an installable candidate for this package.
 _apt_has_candidate() {
@@ -2021,23 +2028,23 @@ preflight() {
         _kv "Package mgr" "$(_dot bad) ${C_BAD}apt not found (Ubuntu/Debian required)${CR}"; ok=0
     fi
 
-    # Supported: Ubuntu 22.04 / 24.04 / 26.04 and Debian 12 / 13.
+    # Supported: Ubuntu 20.04 / 22.04 / 24.04 / 26.04 and Debian 12 / 13.
     detect_os
     set_db_vars
     local maj; maj=$(os_major)
     if [ "$OS_ID" = "ubuntu" ]; then
         case "$OS_VERSION_ID" in
-            22.04|24.04|26.04) _kv "OS" "$(_dot ok) ${C_OK}${OS_PRETTY}${CR}" ;;
+            20.04|22.04|24.04|26.04) _kv "OS" "$(_dot ok) ${C_OK}${OS_PRETTY}${CR}" ;;
             *)
                 if [ "$maj" -ge 26 ]; then
                     _kv "OS" "$(_dot ok) ${C_OK}${OS_PRETTY}${CR} ${C_DIM}(newer than tested)${CR}"
                 elif [ "$maj" -ge 20 ]; then
-                    _kv "OS" "$(_dot warn) ${C_WARN}${OS_PRETTY} (untested; 22.04/24.04/26.04 recommended)${CR}"
+                    _kv "OS" "$(_dot warn) ${C_WARN}${OS_PRETTY} (untested; 20.04/22.04/24.04/26.04 recommended)${CR}"
                 elif [ "$maj" -eq 0 ]; then
                     # No usable VERSION_ID (dev snapshot, trimmed image): warn, don't block.
-                    _kv "OS" "$(_dot warn) ${C_WARN}${OS_PRETTY} (version unknown; 22.04/24.04/26.04 recommended)${CR}"
+                    _kv "OS" "$(_dot warn) ${C_WARN}${OS_PRETTY} (version unknown; 20.04/22.04/24.04/26.04 recommended)${CR}"
                 else
-                    _kv "OS" "$(_dot bad) ${C_BAD}${OS_PRETTY} (too old; use 22.04, 24.04 or 26.04)${CR}"; ok=0
+                    _kv "OS" "$(_dot bad) ${C_BAD}${OS_PRETTY} (too old; use 20.04, 22.04, 24.04 or 26.04)${CR}"; ok=0
                 fi
                 ;;
         esac
